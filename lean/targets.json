@@ -24,6 +24,30 @@
           "value": "该下界与预印本定理 1.4 的上界合起来，给出每个固定 $r\\ge3$ 时 $\\mathrm H(X_{\\mathcal C_{n,r}})=\\tfrac12\\log_2 n+O_r(1)$。"
         }
       },
+      "review": {
+        "boundary_cases": "The modular intervals include edges crossing vertex zero. The statement includes n = r + 1 and all r < n < 2r. A finite initial range in an asymptotic reading of O(1) can be included by increasing the same constant for the fixed r.",
+        "correspondence": {
+          "conclusion": "There exists C depending on r such that the circular entropy is at least ½ log₂(n/r) − C for every n>r.",
+          "correspondence": "The unique initial vertex of each proper cyclic path indexes exactly one edge. The cardinality of each probability fiber divided by r^n gives the independent uniform edge-choice law. The position of the real existential quantifier expresses the fixed-r offset.",
+          "definitions": "All cyclic intervals of size r index the edges. The independently and uniformly chosen endpoints define X by the size of their image. The entropy uses all probabilities in bits.",
+          "hypotheses": "Fix any natural r≥3 and quantify over every natural n>r.",
+          "reviewer": "site-review-Lf6INNapnzg5WzEA__sgm1n_0qsi_XJNKZl3yUAJF68",
+          "scope": "The target covers the full numbered Conjecture 4.1. The preceding comparison with every r-uniform multihypergraph in D(n,n,r) is a separate conjecture.",
+          "source_statement": "Conjecture 4.1 in the fixed 2018 preprint and 2019 journal version asserts H(X_C(n,r)) ≥ ½ log₂(n/r) − O(1) for every n>r after fixing r≥3."
+        },
+        "dependencies": "The proposition imports Mathlib.Analysis.SpecialFunctions.Log.Base. It uses finite sets, finite functions, natural and real arithmetic, and the real logarithm with base two.",
+        "domains": "r and n are naturals and the effective domain is 3≤r<n. Vertices and edge indices are Fin n. The entropy, probability masses and additive offset are real-valued.",
+        "evidence": {
+          "audit_sha256": "d1cf686b6809d5daadbf6b034dd9de443fe794f06001fcfa26da0e9e3451820c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "86c19a60b6f32cf9e7f0a7ae9aa539d28d42b3ab19f5f8ebdd6941ea1c4a0c5d"
+        },
+        "nonvacuity": "Every cyclic edge has r vertices and the legal orientations are a product of n nonempty r-element sets. For every admissible r the integer n=r+1 is in scope.",
+        "preparer": "site-publication-961052c0097a3dfb5347e46a330b646c2110c182",
+        "reviewer": "site-review-Lf6INNapnzg5WzEA__sgm1n_0qsi_XJNKZl3yUAJF68",
+        "source_sha256": "d2c4a74d465ebeabea5e34daf87e0b146e54dae1ff23d38e5d0b00789c3fce93",
+        "target_digest": "293e0f0c4c02d681967feaeb2f6930ab6195df4588c9803378f75c2f67e50c1a"
+      },
       "source": {
         "authors": [
           "Christos Pelekis"
@@ -34,7 +58,7 @@
         "revision": "961052c0097a3dfb5347e46a330b646c2110c182",
         "sha256": "d2c4a74d465ebeabea5e34daf87e0b146e54dae1ff23d38e5d0b00789c3fce93"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "293e0f0c4c02d681967feaeb2f6930ab6195df4588c9803378f75c2f67e50c1a"
     }
   }
