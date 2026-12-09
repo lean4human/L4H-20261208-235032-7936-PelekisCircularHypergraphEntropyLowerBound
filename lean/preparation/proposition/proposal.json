@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers $n>r\\ge3$, let $\\mathcal C_{n,r}$ be the hypergraph on $\\mathbb Z/n\\mathbb Z$ with the $n$ edges $\\{i,i+1,\\ldots,i+r-1\\}$, one for each $i\\in\\mathbb Z/n\\mathbb Z$.",
+      "id": "circular-edges",
+      "lean_fragment": "def PelekisCircularEntropyLowerBound.circular (n r : ℕ) : Fin n → Finset (Fin n) :=\n  fun i =>\n    letI : NeZero n := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt i.isLt)⟩\n    (Finset.range r).image (fun j => Fin.ofNat n (i.val + j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Orient each edge independently toward a uniformly chosen vertex of that edge. Let $X_{\\mathcal C_{n,r}}$ be the number of vertices with positive in-degree.",
+      "id": "orientation-count",
+      "lean_fragment": "def PelekisCircularEntropyLowerBound.chosenCount {n : ℕ} (orientation : Fin n → Fin n) : ℕ :=\n  (Finset.univ.image orientation).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Shannon entropy in bits is $\\mathrm H(X)=-\\sum_{k=0}^n p_k\\log_2 p_k$, where $p_k=\\Pr(X=k)$ and $0\\log_2 0=0$. The ratio $n/r$ is a real quotient.",
+      "id": "shannon-entropy",
+      "lean_fragment": "noncomputable def PelekisCircularEntropyLowerBound.entropy (n r : ℕ) : ℝ :=\n  let edges := PelekisCircularEntropyLowerBound.circular n r\n  ∑ k ∈ Finset.range (n + 1),\n    let p := (((Finset.univ.filter (fun o => ∀ i, o i ∈ edges i)).filter\n      (fun o => PelekisCircularEntropyLowerBound.chosenCount o = k)).card : ℝ) / (r : ℝ) ^ n;\n    -p * Real.logb 2 p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each fixed integer $r\\ge3$, does there exist a real constant $C_r$ depending only on $r$ such that for every integer $n>r$,\n$$\\mathrm H(X_{\\mathcal C_{n,r}})\\ge \\tfrac12\\log_2(n/r)-C_r.$$",
+      "id": "fixed-r-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 3 ≤ r → ∃ C : ℝ, ∀ n : ℕ, r < n →\n    (1 / 2 : ℝ) * Real.logb 2 ((n : ℝ) / r) - C ≤\n      PelekisCircularEntropyLowerBound.entropy n r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-961052c0097a3dfb5347e46a330b646c2110c182",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses a lower bound for the Shannon entropy of the actual circular hypergraph law for each r≥3 and every n>r.",
+      "credit": "Christos Pelekis proposed Conjecture 4.1 in arXiv:1808.04166v1 (2018), §4, p. 10. The 2019 journal version retains it on printed p. 129. TrureTuring gives the written proof in Circular orientations and the entropy bound, Theorem 1.2, and the full Lean proof as whole_theorem_one_two at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+      "motivation": "Theorem 1.4 gives a matching upper bound to within an r-dependent additive constant for this family.",
+      "statement": "For integers $n>r\\ge3$, let $\\mathcal C_{n,r}$ be the hypergraph on $\\mathbb Z/n\\mathbb Z$ with the $n$ edges $\\{i,i+1,\\ldots,i+r-1\\}$, one for each $i\\in\\mathbb Z/n\\mathbb Z$. Orient each edge independently toward a uniformly chosen vertex of that edge. Let $X_{\\mathcal C_{n,r}}$ be the number of vertices with positive in-degree.\n\nFor each fixed integer $r\\ge3$, does there exist a real constant $C_r$ depending only on $r$ such that for every integer $n>r$,\n$$\\mathrm H(X_{\\mathcal C_{n,r}})\\ge \\tfrac12\\log_2(n/r)-C_r.$$",
+      "title": "Christos Pelekis’s Conjecture 4.1 on the entropy lower bound for circular hypergraphs"
+    },
+    "zh": {
+      "contribution": "题面刻画了每个 r≥3 及所有 n>r 的循环超图随机定向计数熵下界。",
+      "credit": "Christos Pelekis 在 2018 年预印本第 4 节第 10 页提出猜想 4.1，2019 年期刊版保留于印刷第 129 页。TrureTuring 的书面证明见定理 1.2，完整 Lean 解答见固定提交 28ebd83de70cc263bb273b1f5140cffafc25301c 的 whole_theorem_one_two。",
+      "motivation": "结合原文定理 1.4 的上界，可确定每个固定 r 下循环超图定向计数熵的对数增长率。",
+      "statement": "对整数 $n>r\\ge3$，令 $\\mathcal C_{n,r}$ 为顶点集为 $\\mathbb Z/n\\mathbb Z$ 的超图，对每个 $i\\in\\mathbb Z/n\\mathbb Z$ 取一条边 $\\{i,i+1,\\ldots,i+r-1\\}$，共 $n$ 条边。各边独立地定向到从该边中均匀选取的一个顶点。令 $X_{\\mathcal C_{n,r}}$ 为入度为正的顶点数。\n\n对每个固定整数 $r\\ge3$，是否存在仅依赖于 $r$ 的实常数 $C_r$，使得对每个整数 $n>r$，均有\n$$\\mathrm H(X_{\\mathcal C_{n,r}})\\ge \\tfrac12\\log_2(n/r)-C_r.$$",
+      "title": "Christos Pelekis 猜想 4.1（循环超图随机定向计数的熵下界）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-235032-7936-PelekisCircularHypergraphEntropyLowerBound",
+  "review_scope": {
+    "boundary_cases": "The modular intervals include edges crossing vertex zero. The statement includes n = r + 1 and all r < n < 2r. A finite initial range in an asymptotic reading of O(1) can be included by increasing the same constant for the fixed r.",
+    "correspondence": {
+      "conclusion": "There exists C depending on r such that the circular entropy is at least ½ log₂(n/r) − C for every n>r.",
+      "correspondence": "The unique initial vertex of each proper cyclic path indexes exactly one edge. The cardinality of each probability fiber divided by r^n gives the independent uniform edge-choice law. The position of the real existential quantifier expresses the fixed-r offset.",
+      "definitions": "All cyclic intervals of size r index the edges. The independently and uniformly chosen endpoints define X by the size of their image. The entropy uses all probabilities in bits.",
+      "hypotheses": "Fix any natural r≥3 and quantify over every natural n>r.",
+      "reviewer": "site-review-Lf6INNapnzg5WzEA__sgm1n_0qsi_XJNKZl3yUAJF68",
+      "scope": "The target covers the full numbered Conjecture 4.1. The preceding comparison with every r-uniform multihypergraph in D(n,n,r) is a separate conjecture.",
+      "source_statement": "Conjecture 4.1 in the fixed 2018 preprint and 2019 journal version asserts H(X_C(n,r)) ≥ ½ log₂(n/r) − O(1) for every n>r after fixing r≥3."
+    },
+    "dependencies": "The proposition imports Mathlib.Analysis.SpecialFunctions.Log.Base. It uses finite sets, finite functions, natural and real arithmetic, and the real logarithm with base two.",
+    "domains": "r and n are naturals and the effective domain is 3≤r<n. Vertices and edge indices are Fin n. The entropy, probability masses and additive offset are real-valued.",
+    "nonvacuity": "Every cyclic edge has r vertices and the legal orientations are a product of n nonempty r-element sets. For every admissible r the integer n=r+1 is in scope.",
+    "preparer": "site-publication-961052c0097a3dfb5347e46a330b646c2110c182",
+    "reviewer": "site-review-Lf6INNapnzg5WzEA__sgm1n_0qsi_XJNKZl3yUAJF68",
+    "source_sha256": "d2c4a74d465ebeabea5e34daf87e0b146e54dae1ff23d38e5d0b00789c3fce93",
+    "target_digest": "293e0f0c4c02d681967feaeb2f6930ab6195df4588c9803378f75c2f67e50c1a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christos Pelekis"
+    ],
+    "locator": "arXiv:1808.04166v1, §4, Conjecture 4.1, p. 10. Le Matematiche 74(1), §4, printed p. 129 (PDF p. 11). The entropy and orientation conventions are in §1.",
+    "path": "README.md",
+    "prior_credit": "Christos Pelekis proposed Conjecture 4.1 in the 2018 preprint and retained it in the 2019 journal version. TrureTuring gives the written proof with explicit offset K(r) in its source-theories Theorem 1.2. The Lean proof of the full fixed-r bound is D5.S3.Entropy.Hypergraphs.CircularOrientationEntropyLowerBound.whole_theorem_one_two at 28ebd83de70cc263bb273b1f5140cffafc25301c. The formalization is documented in TrureTuring PR #31415 (loning) and its integration in #31724 (ElonSG).",
+    "revision": "961052c0097a3dfb5347e46a330b646c2110c182",
+    "sha256": "d2c4a74d465ebeabea5e34daf87e0b146e54dae1ff23d38e5d0b00789c3fce93"
+  },
+  "source_digest": "d2c4a74d465ebeabea5e34daf87e0b146e54dae1ff23d38e5d0b00789c3fce93",
+  "sources": {
+    "README.md": {
+      "sha256": "d2c4a74d465ebeabea5e34daf87e0b146e54dae1ff23d38e5d0b00789c3fce93"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Base\n\n/-- The edge starting at i contains r consecutive vertices of the n-cycle. -/\ndef PelekisCircularEntropyLowerBound.circular (n r : ℕ) : Fin n → Finset (Fin n) :=\n  fun i =>\n    letI : NeZero n := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt i.isLt)⟩\n    (Finset.range r).image (fun j => Fin.ofNat n (i.val + j))\n\n/-- The number of vertices chosen by at least one edge. -/\ndef PelekisCircularEntropyLowerBound.chosenCount {n : ℕ} (orientation : Fin n → Fin n) : ℕ :=\n  (Finset.univ.image orientation).card\n\n/-- Shannon entropy in bits for the number of vertices with positive in-degree. -/\nnoncomputable def PelekisCircularEntropyLowerBound.entropy (n r : ℕ) : ℝ :=\n  let edges := PelekisCircularEntropyLowerBound.circular n r\n  ∑ k ∈ Finset.range (n + 1),\n    let p := (((Finset.univ.filter (fun o => ∀ i, o i ∈ edges i)).filter\n      (fun o => PelekisCircularEntropyLowerBound.chosenCount o = k)).card : ℝ) / (r : ℝ) ^ n;\n    -p * Real.logb 2 p\n\n/-- Pelekis's Conjecture 4.1 with an offset depending only on r. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 3 ≤ r → ∃ C : ℝ, ∀ n : ℕ, r < n →\n    (1 / 2 : ℝ) * Real.logb 2 ((n : ℝ) / r) - C ≤\n      PelekisCircularEntropyLowerBound.entropy n r\n",
+    "state": "preparing",
+    "target_digest": "293e0f0c4c02d681967feaeb2f6930ab6195df4588c9803378f75c2f67e50c1a"
+  },
+  "target_id": "proposition"
+}

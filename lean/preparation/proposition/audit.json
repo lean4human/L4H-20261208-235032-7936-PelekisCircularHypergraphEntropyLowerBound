@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The wrap around zero and n = r+1 both occur in the image over Fin n.",
+      "clause": "circular-edges",
+      "conclusion": "These edges are precisely all proper connected r-vertex subsets of the n-cycle.",
+      "definitions": "The edge at i is the image of the offsets 0 through r−1 under reduction of i+j modulo n.",
+      "dependencies": "The proposition imports Mathlib.Analysis.SpecialFunctions.Log.Base. It uses finite sets, finite functions, natural and real arithmetic, and the real logarithm with base two.",
+      "hypotheses": "Since 0 < r < n, different offsets yield different vertices and each edge has a unique initial vertex whose predecessor lies outside the edge.",
+      "nonvacuity": "There are n edges of size r, each containing its own initial vertex.",
+      "quantifiers": "The construction uses every i : Fin n and all integer parameters with n > r ≥ 3.",
+      "scope_and_credit": "Christos Pelekis proposed Conjecture 4.1 in arXiv:1808.04166v1 (2018), §4, p. 10. The 2019 journal version retains it on printed p. 129. TrureTuring gives the written proof in Circular orientations and the entropy bound, Theorem 1.2, and the full Lean proof as whole_theorem_one_two at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The complementary count n−X has the same entropy by the bijection k ↦ n−k.",
+      "clause": "orientation-count",
+      "conclusion": "Exactly the vertices with positive in-degree occur in the image of the choice function.",
+      "definitions": "The entropy definition filters functions o : Fin n → Fin n by the per-edge membership condition. chosenCount is the cardinality of the image of o.",
+      "dependencies": "The proposition imports Mathlib.Analysis.SpecialFunctions.Log.Base. It uses finite sets, finite functions, natural and real arithmetic, and the real logarithm with base two.",
+      "hypotheses": "Each allowed choice function has identical mass 1/r^n because all n edges have size r.",
+      "nonvacuity": "Choosing o(i)=i for every edge yields a legal orientation.",
+      "quantifiers": "Every edge chooses a vertex independently and uniformly.",
+      "scope_and_credit": "Christos Pelekis proposed Conjecture 4.1 in arXiv:1808.04166v1 (2018), §4, p. 10. The 2019 journal version retains it on printed p. 129. TrureTuring gives the written proof in Circular orientations and the entropy bound, Theorem 1.2, and the full Lean proof as whole_theorem_one_two at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-mass fibers contribute zero. The natural indices cover every possible image cardinality.",
+      "clause": "shannon-entropy",
+      "conclusion": "The terms −p·log₂ p give Shannon entropy in bits.",
+      "definitions": "A probability mass is the number of allowed functions with chosenCount k divided by the real power r^n.",
+      "dependencies": "The proposition imports Mathlib.Analysis.SpecialFunctions.Log.Base. It uses finite sets, finite functions, natural and real arithmetic, and the real logarithm with base two.",
+      "hypotheses": "Under n>r≥3 the denominator is positive and the fibers partition the full product sample space.",
+      "nonvacuity": "The sample space has r^n legal functions and the total mass is one.",
+      "quantifiers": "The entropy sum includes every k from 0 through n.",
+      "scope_and_credit": "Christos Pelekis proposed Conjecture 4.1 in arXiv:1808.04166v1 (2018), §4, p. 10. The 2019 journal version retains it on printed p. 129. TrureTuring gives the written proof in Circular orientations and the entropy bound, Theorem 1.2, and the full Lean proof as whole_theorem_one_two at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes r<n<2r. The fixed upstream declaration handles that range using nonnegativity of entropy.",
+      "clause": "fixed-r-bound",
+      "conclusion": "Lean states that the circular orientation-count entropy is at least one half log₂(n/r) less the offset C.",
+      "definitions": "The real quotient n/r is the argument of the base-two logarithm. The lower bound is half that logarithm minus the fixed offset C.",
+      "dependencies": "The proposition imports Mathlib.Analysis.SpecialFunctions.Log.Base. It uses finite sets, finite functions, natural and real arithmetic, and the real logarithm with base two.",
+      "hypotheses": "The only numerical restrictions are r≥3 and n>r.",
+      "nonvacuity": "Admissible pairs start at (r,n)=(3,4), and every admissible r admits infinitely many n.",
+      "quantifiers": "For every natural r≥3, one real C is chosen before quantifying over all natural n>r.",
+      "scope_and_credit": "Christos Pelekis proposed Conjecture 4.1 in arXiv:1808.04166v1 (2018), §4, p. 10. The 2019 journal version retains it on printed p. 129. TrureTuring gives the written proof in Circular orientations and the entropy bound, Theorem 1.2, and the full Lean proof as whole_theorem_one_two at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "86c19a60b6f32cf9e7f0a7ae9aa539d28d42b3ab19f5f8ebdd6941ea1c4a0c5d",
+  "repository": "lean4human/L4H-20261208-235032-7936-PelekisCircularHypergraphEntropyLowerBound",
+  "reviewer_operation": "site-review-Lf6INNapnzg5WzEA__sgm1n_0qsi_XJNKZl3yUAJF68",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 of the paper defines base-two entropy and independent uniform orientations. Section 4 defines the circular hypergraph using all size-r paths and uses the number of vertices of positive in-degree. For n>r these paths are exactly the n modular intervals used in the Lean function. The valid orientations equip n independent r-element choices with the uniform product law, and the image size is precisely the statistic under study. The Lean probability sum and real quotient preserve the base-two Shannon entropy and the bound. Since the paper fixes r first, a single real constant for that r must work for all n>r. If O(1) is interpreted asymptotically in n, the finitely many omitted n are covered by enlarging the same constant. Sections 1–3 provide an upper bound and a lower bound for cycles with r=2. The numbered lower bound for r≥3 is proposed in both source versions. Christos Pelekis proposed Conjecture 4.1 in arXiv:1808.04166v1 (2018), §4, p. 10. The 2019 journal version retains it on printed p. 129. TrureTuring gives the written proof in Circular orientations and the entropy bound, Theorem 1.2, and the full Lean proof as whole_theorem_one_two at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+  "source_digest": "d2c4a74d465ebeabea5e34daf87e0b146e54dae1ff23d38e5d0b00789c3fce93",
+  "target_id": "proposition"
+}
